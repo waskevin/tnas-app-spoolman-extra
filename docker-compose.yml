@@ -1,0 +1,16 @@
+version: "3.8"
+services:
+  spoolman-extra-tnas:
+    image: ghcr.io/donkie/spoolman@sha256:1ebb4f6a62c2e72a07f18b07ebfdbd96322f5bc2eb72570af3088f68d7c393b1
+    restart: unless-stopped
+    ports:
+      - "35653:8000"
+    volumes:
+      - ./app-data:/home/app/.local/share/spoolman
+    environment:
+      - TZ=Asia/Shanghai
+
+x-app-meta:
+  web:
+    port: 35653
+    protocol: http
